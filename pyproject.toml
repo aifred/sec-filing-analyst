@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sec-filing-analyst"
+version = "0.1.0"
+description = "US equity 10-K research analyst app powered by SEC EDGAR filings"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110,<0.120",
+  "uvicorn[standard]>=0.30,<0.35",
+  "edgartools>=5.0,<7.0",
+  "pandas>=2.0,<3.0",
+  "pydantic>=2.0,<3.0",
+  "python-multipart>=0.0.9",
+  "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
