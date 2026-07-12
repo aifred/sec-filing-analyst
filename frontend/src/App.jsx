@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 
-const API = '/api'
+const API = typeof window !== 'undefined' ? `${window.location.origin}/api` : '/api'
 
 function formatNumber(value, unit = '') {
   if (value === undefined || value === null || Number.isNaN(value)) return 'n/a'
@@ -36,7 +36,7 @@ function useAnalysis() {
     setError(null)
     try {
       const url = `${API}/analyze?ticker=${encodeURIComponent(ticker)}&periods=${periods}${accession ? `&accession=${accession}` : ''}`
-      const res = await fetch(url)
+      const res = await fetch(url, { credentials: 'include' })
       if (!res.ok) throw new Error(await res.text())
       const json = await res.json()
       setData(json)
@@ -49,7 +49,7 @@ function useAnalysis() {
 
   const fetchFilings = async () => {
     try {
-      const res = await fetch(`${API}/filings?ticker=${encodeURIComponent(ticker)}`)
+      const res = await fetch(`${API}/filings?ticker=${encodeURIComponent(ticker)}`, { credentials: 'include' })
       if (!res.ok) throw new Error(await res.text())
       const json = await res.json()
       setFilings(json)
