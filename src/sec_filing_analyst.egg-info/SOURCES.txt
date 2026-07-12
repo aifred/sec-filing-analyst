@@ -1,3 +1,4 @@
+README.md
 pyproject.toml
 src/sec_filing_analyst/__init__.py
 src/sec_filing_analyst/analysis.py
@@ -10,3 +11,4 @@ src/sec_filing_analyst.egg-info/SOURCES.txt
 src/sec_filing_analyst.egg-info/dependency_links.txt
 src/sec_filing_analyst.egg-info/requires.txt
 src/sec_filing_analyst.egg-info/top_level.txt
+tests/test_api.py

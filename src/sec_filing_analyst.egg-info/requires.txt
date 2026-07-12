@@ -1,5 +1,4 @@
-fastapi<0.120,>=0.110
-uvicorn[standard]<0.35,>=0.30
+fastapi[standard]<0.120,>=0.110
 edgartools<7.0,>=5.0
 pandas<3.0,>=2.0
 pydantic<3.0,>=2.0

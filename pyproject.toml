@@ -8,8 +8,7 @@ version = "0.1.0"
 description = "US equity 10-K research analyst app powered by SEC EDGAR filings"
 requires-python = ">=3.10"
 dependencies = [
-  "fastapi>=0.110,<0.120",
-  "uvicorn[standard]>=0.30,<0.35",
+  "fastapi[standard]>=0.110,<0.120",
   "edgartools>=5.0,<7.0",
   "pandas>=2.0,<3.0",
   "pydantic>=2.0,<3.0",
@@ -22,3 +21,6 @@ dev = ["pytest", "httpx", "ruff"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.fastapi]
+entrypoint = "sec_filing_analyst.main:app"
